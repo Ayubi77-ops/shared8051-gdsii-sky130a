@@ -52,6 +52,11 @@ Render dari `shared8051.gds` hasil run #6 (KLayout, palet warna custom mirip sky
 ![Zoom lebar core shared8051](docs/render/shared8051-core-zoom-wide.png)
 
 *Zoom kuadran kanan-atas core 160×160 µm — grid power strap met3 vertikal dan met4 horizontal di atas baris sel.*
+Render 3D (isometrik — tiap layer dibuat bertingkat seperti model bertumpuk; ketebalan layer ilustratif dan sengaja dibesar-besarkan, bukan ketebalan proses sky130 yang sebenarnya):
+![Render 3D seluruh chip shared8051](docs/render/shared8051-3d-full.png)
+*Seluruh die dalam 3D — slab substrat di bawah, padang standard-cell di tengah, grid power strap met3/met4 di atas.*
+![Render 3D zoom core shared8051](docs/render/shared8051-3d-core-zoom.png)
+*Zoom 3D core 80×80 µm — baris sel, poly, kontak, li1, routing met1/met2, dan strap met3/met4 di atas tumpukan.*
 
 ## Alur (urut, sesuai yang diminta)
 
