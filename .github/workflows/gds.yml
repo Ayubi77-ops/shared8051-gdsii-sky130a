@@ -89,7 +89,7 @@ jobs:
       - name: Run LibreLane Classic flow
         run: |
           set -o pipefail
-          .venv/bin/python -m librelane --dockerized --docker-no-tty \
+          .venv/bin/python -m librelane --docker-no-tty --dockerized \
             --flow Classic \
             --pdk "${PDK}" \
             --pdk-root "${HOME}/.ciel" \
