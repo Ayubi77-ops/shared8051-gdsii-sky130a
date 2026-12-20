@@ -11,7 +11,7 @@
 .PHONY: sim gds clean
 
 sim:
-	./test/run_sim.sh
+	bash test/run_sim.sh
 
 gds:
 	python3 -m librelane --flow Classic \
