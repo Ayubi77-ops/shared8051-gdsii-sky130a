@@ -33,7 +33,7 @@ VERILOG_FILES:
 - dir::src/core.v
 CLOCK_PORT: clk
 CLOCK_PERIOD: 40
-FP_CORE_UTIL: 45
+FP_CORE_UTIL: 30
 MAX_FANOUT_CONSTRAINT: 10
 # Run #4 (2026-12-20) failed at OpenROAD.ResizerTimingPostCTS:
 # RSZ-0064 unable to repair all hold checks, RSZ-0060 max buffer count
@@ -43,6 +43,13 @@ MAX_FANOUT_CONSTRAINT: 10
 # Raising the cap to 100 is a flow parameter change, not an RTL change.
 # If it still fails, the RTL fix is a synchronous RAM read.
 PL_RESIZER_HOLD_MAX_BUFFER_PCT: 100
+# Run #5 (2026-12-20) failed in Step 37 ResizerTimingPostCTS, but NOT on
+# timing: hold repair closed (1310 endpoints, WNS -0.722 -> +0.100, TNS 0)
+# after inserting 3893 hold buffers (+60% area), then detailed_placement
+# failed on 235 instances (DPL-0034/0036) — the core at 45% util had no
+# room for the buffers. Fix: give the core room, FP_CORE_UTIL 45 -> 30,
+# and stop over-fixing hold:
+PL_RESIZER_HOLD_SLACK_MARGIN: 0
 PNR_SDC_FILE: dir::shared8051.sdc
 SIGNOFF_SDC_FILE: dir::shared8051.sdc
 
@@ -60,5 +67,5 @@ PDN_VPITCH: 30
 PDN_HPITCH: 30
 
 pdk::sky130*:
-  FP_CORE_UTIL: 45
+  FP_CORE_UTIL: 30
   CLOCK_PERIOD: 40.0
