@@ -35,6 +35,14 @@ CLOCK_PORT: clk
 CLOCK_PERIOD: 40
 FP_CORE_UTIL: 45
 MAX_FANOUT_CONSTRAINT: 10
+# Run #4 (2026-12-20) failed at OpenROAD.ResizerTimingPostCTS:
+# RSZ-0064 unable to repair all hold checks, RSZ-0060 max buffer count
+# reached. Default PL_RESIZER_HOLD_MAX_BUFFER_PCT is 50 (% of instances);
+# this design has many very short FF-to-FF paths (combinational 128x8 RAM
+# read), so hold repair needs more buffers than the default cap allows.
+# Raising the cap to 100 is a flow parameter change, not an RTL change.
+# If it still fails, the RTL fix is a synchronous RAM read.
+PL_RESIZER_HOLD_MAX_BUFFER_PCT: 100
 PNR_SDC_FILE: dir::shared8051.sdc
 SIGNOFF_SDC_FILE: dir::shared8051.sdc
 
