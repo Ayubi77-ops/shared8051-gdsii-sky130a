@@ -8,12 +8,7 @@ Repo ini membawa CPU **shared8051** (subset 8051, dibuat di workshop YEKVO
 tunggu Actions selesai, unduh `final.gds` dari Artifacts. Tidak perlu lagi
 menunggui run Colab.
 
-> **Status jujur: belum ada GDSII.** Repo ini baru disiapkan 19 Desember
-> 2026. RTL sudah lolos simulasi, sintesis Yosys + sky130 sudah diukur
-> lokal, tapi flow LibreLane penuh **belum pernah selesai di mana pun** —
-> belum ada STA, DRC, atau LVS yang bersih. Run pertama di Actions adalah
-> percobaan yang sesungguhnya, dan hasilnya dibaca dari log, bukan
-> diasumsikan.
+> **GDSII selesai — run #6 SUCCESS (20 Desember 2026, 10m 2s).** Flow LibreLane penuh selesai: RTL sim PASS 220/1180, DRC Passed, LVS Passed, Antenna Passed, tanpa pelanggaran setup/hold/slew/cap. File `shared8051.gds` (15.721.880 byte) ada di artifact `shared8051-gds-6` run #6.
 
 ## Desainnya
 
@@ -42,6 +37,22 @@ menunggui run Colab.
   diperbaiki RTL-nya dulu (baca RAM sinkron / pipeline jalur RAM→adder),
   bukan sekadar menaikkan periode.
 
+## Layout (GDSII, run #6)
+
+Render dari `shared8051.gds` hasil run #6 (KLayout, palet warna custom mirip sky130 — bukan warna default KLayout). Die 447,7 × 458,4 µm, core 189.982 µm², utilisasi placement 34,6%.
+
+![Layout seluruh chip shared8051](docs/render/shared8051-full.png)
+
+*Seluruh die — garis halus horizontal adalah baris standard cell, pita tebal adalah routing metal dan power strap.*
+
+![Zoom core shared8051](docs/render/shared8051-core-zoom.png)
+
+*Zoom core 80×80 µm di tengah — baris sel, gerbang poly, dan routing met1/met2.*
+
+![Zoom lebar core shared8051](docs/render/shared8051-core-zoom-wide.png)
+
+*Zoom kuadran kanan-atas core 160×160 µm — grid power strap met3 vertikal dan met4 horizontal di atas baris sel.*
+
 ## Alur (urut, sesuai yang diminta)
 
 ```
@@ -65,7 +76,7 @@ bukti.
 │   ├── golden.py         Golden model Python (menghasilkan file .mem)
 │   └── run_sim.sh        Gate sim: golden.py + iverilog + vvp
 ├── designs/shared8051/
-│   ├── config.yaml       Konfigurasi LibreLane 3 (clock 40 ns, util 45%)
+│   ├── config.yaml       Konfigurasi LibreLane 3 (clock 40 ns, util 30%)
 │   ├── shared8051.sdc    Constraint timing (tanpa remove_from_collection)
 │   ├── pin_order.cfg     Urutan 84 pin (N/S/E/W)
 │   └── src/              Symlink ke ../../src/*.v (supaya config.yaml
@@ -164,10 +175,7 @@ punya LibreLane di mesinnya.
 
 ## Yang belum terverifikasi (jujur)
 
-- **Workflow ini belum pernah dijalankan.** Belum di-push ke GitHub,
-  jadi belum ada run Actions yang membuktikan image Docker tertarik,
-  PDK terunduh otomatis, dan flow selesai. Run pertama adalah
-  pembuktiannya.
+- **Run #6 sudah membuktikan workflow-nya** — image Docker tertarik, PDK terunduh, flow selesai sampai GDSII (lihat status di atas).
 - **STA/DRC/LVS belum bersih** — belum pernah ada run yang sampai ke
   sana untuk desain ini.
 - **Waktu run di atas adalah perkiraan** dari pengalaman Colab
