@@ -1,0 +1,16 @@
+# Output LibreLane (run dir bisa besar — jangan commit)
+designs/shared8051/runs/
+artifacts/
+librelane_flow.log
+
+# Output simulasi RTL
+test/sim/
+test/*.mem
+
+# Python / venv
+__pycache__/
+*.pyc
+.venv/
+
+# Cache PDK ciel (2,2 GB — jangan commit; di CI di-cache oleh Actions)
+.ciel/
